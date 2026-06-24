@@ -1,0 +1,48 @@
+<form
+action="/admin/products/upload"
+class="dropzone"
+id="productDropzone">
+</form>
+
+<script
+src="https://unpkg.com/dropzone@5/dist/min/dropzone.min.js">
+</script>
+
+
+
+
+
+
+
+
+<table>
+
+<tr>
+<th>Name</th>
+<th>Stock</th>
+</tr>
+
+<% lowStockProducts.forEach(product => { %>
+
+<tr>
+
+<td>
+<%= product.name %>
+</td>
+
+<td>
+<%= product.stock %>
+</td>
+
+</tr>
+
+<% }) %>
+
+</table>
+
+
+<input
+ type="hidden"
+ name="_csrf"
+ value="<%= csrfToken %>"
+>
